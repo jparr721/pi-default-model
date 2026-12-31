@@ -65,7 +65,7 @@ export class DefaultModelPicker extends Container implements Focusable {
 
     this.addChild(new DynamicBorder((text) => theme.fg("accent", text)));
     this.addChild(new Spacer(1));
-    this.addChild(new Text(theme.fg("accent", theme.bold("Default model"))));
+    this.addChild(new Text(theme.fg("accent", theme.bold("Default model")), 0, 0));
 
     this.searchInput = new Input({ placeholder: "search models" });
     this.addChild(this.searchInput);
@@ -75,9 +75,11 @@ export class DefaultModelPicker extends Container implements Focusable {
     this.addChild(this.listContainer);
     this.addChild(new Spacer(1));
 
-    this.detailText = new Text("");
+    this.detailText = new Text("", 0, 0);
     this.addChild(this.detailText);
-    this.addChild(new Text(theme.fg("dim", "  ↑↓ move · enter set default · esc clear/cancel")));
+    this.addChild(
+      new Text(theme.fg("dim", "  ↑↓ move · enter set default · esc clear/cancel"), 0, 0),
+    );
     this.addChild(new DynamicBorder((text) => theme.fg("accent", text)));
 
     this.renderList();
@@ -161,18 +163,28 @@ export class DefaultModelPicker extends Container implements Focusable {
     for (let index = startIndex; index < endIndex; index += 1) {
       const choice = this.filtered[index];
       if (!choice) continue;
-      this.listContainer.addChild(new Text(this.renderRow(choice, index === this.selectedIndex)));
+      this.listContainer.addChild(
+        new Text(this.renderRow(choice, index === this.selectedIndex), 0, 0),
+      );
     }
 
     if (startIndex > 0 || endIndex < this.filtered.length) {
       this.listContainer.addChild(
-        new Text(this.theme.fg("muted", `  (${this.selectedIndex + 1}/${this.filtered.length})`)),
+        new Text(
+          this.theme.fg("muted", `  (${this.selectedIndex + 1}/${this.filtered.length})`),
+          0,
+          0,
+        ),
       );
     }
 
     if (this.filtered.length === 0) {
       this.listContainer.addChild(
-        new Text(this.theme.fg("muted", "  No matching models. Run /login to add a provider.")),
+        new Text(
+          this.theme.fg("muted", "  No matching models. Run /login to add a provider."),
+          0,
+          0,
+        ),
       );
     }
 
